@@ -266,6 +266,6 @@ $('#fontf').onchange = async e => { const f = e.target.files[0]; e.target.value 
 
 /* ---------- start ---------- */
 function start(d) { const s = d?.st || mem.get('hh-draft'); if (s?.dagger && s?.mini) st = { kind: KINDS.includes(s.kind) ? s.kind : 'dagger', ...Object.fromEntries(KINDS.map(k => [k, heal(k, s[k])])) }; if (d?.ids) ids = d.ids; if (d?.panel) Object.assign(ui.panel, d.panel); resize(); rebuild(1); fit(START[st.kind]); busy.hidden = true; window.ready = 1; commit(); paint(); marks();
-  Promise.allSettled([...Object.keys(FONTS), 'symbols'].map(async n => addFont(n, await (await fetch(`fonts/${n}.ttf`)).arrayBuffer()))).then(() => { rebuild(1); tcache.clear(); paint(); window.fontsReady = Object.keys(fonts).length; }); document.fonts?.load('600 40px "Grenze Gotisch"').then(() => { if ($('#cardc')) card(); }); }
+  Promise.allSettled([...Object.keys(FONTS), 'symbols'].map(async n => addFont(n, await (await fetch(`${n}.ttf`)).arrayBuffer()))).then(() => { rebuild(1); tcache.clear(); paint(); window.fontsReady = Object.keys(fonts).length; }); document.fonts?.load('600 40px "Grenze Gotisch"').then(() => { if ($('#cardc')) card(); }); }
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ st, ids, panel: ui.panel })); hot?.ready ? hot.ready(start) : start(hot?.data);
 window.dev = { get st() { return st; }, ui, rebuild, fit, paint, cam, orbit, slow, exportParts, makeFile, load, parts: () => parts, tq, THREE, setDir: (x, y, z) => fit(new THREE.Vector3(x, y, z).normalize()) };
